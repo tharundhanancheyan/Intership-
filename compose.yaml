@@ -1,0 +1,10 @@
+services:
+  etl:
+    build: .
+    container_name: crime-pyspark-etl
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    environment:
+      - PYSPARK_PYTHON=python3
+    command: ["spark-submit", "--master", "local[*]", "src/etl.py"]
